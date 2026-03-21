@@ -16,7 +16,8 @@ export default function Home() {
   const [imc, setImc] = useState(0);
 
   function calculateImc() {
-    const result = (weight / ((height/100) * (height/100))).toFixed(1);
+    const result = weight && height && (weight / ((height/100) * (height/100))).toFixed(1);
+
     setImc(result);
   }
 
@@ -77,7 +78,7 @@ export default function Home() {
 
           {/* Legenda */}
           <div className="w-full space-y-4 mt-auto">
-            <div className="flex items-center justify-between">
+            <div className={`flex items-center px-6 py-2 rounded-full justify-between ${imc < 18.5 ? "border border-sky-400" : ""}`}>
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-sky-400"></span>
                 <p className="text-sm">Abaixo do peso</p>
@@ -85,7 +86,7 @@ export default function Home() {
               <p className="text-sm text-gray-400">{"<"} 18.5</p>
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className={`flex items-center px-6 py-2 rounded-full justify-between ${imc >= 18.5 && imc <= 24.9 ? "border border-green-500" : ""}`}>
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-green-500"></span>
                 <p className="text-sm">Peso normal</p>
@@ -93,7 +94,7 @@ export default function Home() {
               <p className="text-sm text-gray-400">18.5 — 24.9</p>
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className={`flex items-center px-6 py-2 rounded-full justify-between ${imc >= 25 && imc <= 29.9 ? "border border-yellow-400" : ""}`}>
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-yellow-400"></span>
                 <p className="text-sm">Sobrepeso</p>
@@ -101,7 +102,7 @@ export default function Home() {
               <p className="text-sm text-gray-400">25.0 — 29.9</p>
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className={`flex items-center px-6 py-2 rounded-full justify-between ${imc >= 30 ? "border border-red-500" : ""}`}>
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-red-500"></span>
                 <p className="text-sm">Obesidade</p>
@@ -121,7 +122,7 @@ export default function Home() {
             <label className="text-sm font-semibold mb-2 block">Peso (kg)</label>
             <input
               onChange={(ev) => setWeight(ev.target.value)}
-              type="text"
+              type="number"
               value={weight}
               placeholder="Ex: 70"
               className="w-full bg-[#2A2A32] border border-gray-600 rounded-full px-5 py-3 text-sm text-gray-300 placeholder-gray-500 outline-none focus:border-[#D4944C] transition"
@@ -133,7 +134,7 @@ export default function Home() {
             <label className="text-sm font-semibold mb-2 block">Altura (cm)</label>
             <input
               onChange={(ev) => setHeight(ev.target.value)}
-              type="text"
+              type="number"
               value={height}
               placeholder="Ex: 175"
               className="w-full bg-[#2A2A32] border border-gray-600 rounded-full px-5 py-3 text-sm text-gray-300 placeholder-gray-500 outline-none focus:border-[#D4944C] transition"
